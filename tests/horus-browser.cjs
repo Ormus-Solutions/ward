@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 const { chromium } = require("playwright");
 const { execFileSync, spawn } = require("node:child_process");
 const fs = require("node:fs");
