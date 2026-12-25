@@ -4,10 +4,10 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=%h/projects/ormus-ward-community
+WorkingDirectory=%h/projects/ward
 Environment=HORUS_PORT=8766
 EnvironmentFile=-%h/.config/ormus-ward/%i.env
-ExecStart=%h/projects/ormus-ward-community/.venv/bin/python3 -I scripts/horus.py --org %i --port ${HORUS_PORT} run $WARD_OPTIONS
+ExecStart=%h/projects/ward/.venv/bin/python3 -I scripts/horus.py --org %i --port ${HORUS_PORT} run $WARD_OPTIONS
 Restart=on-failure
 RestartSec=10
 UMask=0077
