@@ -69,7 +69,7 @@ Use current timezone-aware timestamps. The following example illustrates the str
 ## Optional Linux service
 
 The [user unit](../deploy/horus/ward@.service) expects the checkout and Python virtual environment
-under `~/projects/ormus-ward-community`. Adapt both paths before installation if needed.
+under `~/projects/ward`. Adapt both paths before installation if needed.
 Initialize the workspace first. Stop its foreground server. The template enables only the base
 workers by default. For the sandbox instance, set `WARD_OPTIONS=--wazuh` in
 `~/.config/ormus-ward/sandbox.env` after verifying the reader. Choose a distinct HORUS_PORT per instance.
