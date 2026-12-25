@@ -55,6 +55,8 @@ python3 -I scripts/horus.py --org sandbox --port 8766 run
 Open [the saved workspace](http://127.0.0.1:8766/). On the same host, activate the virtual environment
 in another terminal and run the approval command shown by your own browser. This grants that tab
 operator access for 12 hours. Keep the listener on loopback.
+If port 8766 is busy, `run` exits with an error. Put another number after `--port`, or `--port 0`
+for a free port, and open the address that Ward prints.
 
 A new workspace starts empty. Try the [missed check-in exercise](docs/operations.md)
 with a separate organization and port, or [connect a Wazuh indexer](docs/wazuh.md).
