@@ -6,12 +6,29 @@ Ward turns incoming security alerts into cases. An operator can see which signal
 who acknowledged the case, what evidence changed and whether a backup responder was notified.
 Horus can review selected facts using a local Hermes installation and Ollama.
 
+It is for an operator or a small team that hosts its own machines. Ward runs from a checkout
+on one Linux host, listens on loopback only and keeps its cases in a local SQLite file.
+
 ## Try it locally
 
-With [uv](https://docs.astral.sh/uv/) installed, run the following in the repository root.
+With [uv](https://docs.astral.sh/uv/) installed, clone the repository and start the sample.
 
 ```sh
+git clone https://github.com/Ormus-Solutions/ward.git
+cd ward
 uv run ward.py
+```
+
+The server prints its address and stays in the foreground. Without arguments it uses port 18768.
+This is a first run on a free port. The first three lines are from uv and show on the
+first run only.
+
+```console
+$ uv run ward.py --port 0 sample
+Downloading cryptography (4.7MiB)
+ Downloaded cryptography
+Installed 3 packages in 8ms
+Ward · http://127.0.0.1:46399
 ```
 
 Open [Ward on this computer](http://127.0.0.1:18768/) and choose **Run alert drill**.
@@ -55,6 +72,23 @@ The operator controls what runs.
 Flags can be combined. Run `python3 -I scripts/horus.py --org sandbox health` to see coverage gaps.
 A running server alone provides no staffed response. Agree on who answers, the expected response time
 and the backup path. Test those arrangements before relying on them.
+
+## Limits
+
+- Ward listens on 127.0.0.1 only. It has no TLS and no user accounts. A browser gets operator
+  access for 12 hours through a pairing code that you approve on the host.
+- Ward records alerts and human decisions. It does not block, isolate or change anything on
+  a machine or in Wazuh.
+- Nothing is sent by default. Notifications go only to the signed webhook routes you configure.
+  There is no built-in mail or chat sender.
+- The Wazuh reader imports alerts of level 10 and higher as cases. Lower levels are counted only.
+- Horus assessments are advisory and need your own Hermes and Ollama. Neither is included.
+- There is no package and no release. Ward runs from a checkout, on Linux with Python 3.12 or newer.
+- There is no automatic purge and no tamper-proof archive of cases.
+- The gate runs the Python tests on synthetic data. It starts no Wazuh, Hermes or Ollama, and
+  the browser tests are not part of it.
+
+To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Development
 
