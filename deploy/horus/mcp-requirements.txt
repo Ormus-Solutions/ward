@@ -1,0 +1,2 @@
+# Optional. Install in a dedicated virtual environment for the assistant bridge only.
+mcp==1.30.0
